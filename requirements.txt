@@ -1,0 +1,13 @@
+pandas==2.2.2
+numpy==1.26.4
+requests==2.32.3
+python-dotenv==1.0.1
+scikit-learn==1.5.2
+scipy==1.13.1
+matplotlib==3.8.4
+seaborn==0.13.2
+pyarrow==15.0.2
+# Optional Big Data
+pyspark==3.5.1
+# Optional cloud (si deciden usar S3, descomentar)
+# boto3==1.34.0

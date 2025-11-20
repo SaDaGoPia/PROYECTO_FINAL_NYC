@@ -1,0 +1,20 @@
+# Ignorar todos los datos de la carpeta raw
+data/raw/
+
+# Ignorar datos procesados (opcional, pero recomendado si son grandes)
+data/processed/
+
+# Ignorar archivos temporales de Word
+~$*.docx
+~WRL*.tmp
+
+# Ignorar archivos de caché de Python
+__pycache__/
+*.pyc
+
+# Entorno y secretos
+.venv/
+.env
+
+# Modelos entrenados
+models/
