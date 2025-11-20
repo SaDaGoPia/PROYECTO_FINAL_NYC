@@ -7,6 +7,7 @@ import time
 import logging
 from pathlib import Path
 import sys
+import os
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
@@ -80,9 +81,22 @@ def main():
     print(f"{'Tiempo total':40s} {tiempo_total:18.1f}s")
     print("=" * 60)
     
+    # Subida automática a GCS
+    subir_gcs = False
+    try:
+        logger.info("Subiendo artefactos finales a Google Cloud Storage...")
+        from scripts import upload_gcs
+        upload_gcs.main()
+        subir_gcs = True
+    except Exception as e:
+        logger.error(f"Error al subir a GCS: {e}")
+        logger.info("Continuando sin subida a GCS.")
+
     # Código de salida
     if all(exito for _, exito, _ in resultados):
         logger.info("Pipeline completado exitosamente")
+        if subir_gcs:
+            logger.info("Artefactos subidos a GCS correctamente.")
         return 0
     else:
         logger.error("Pipeline completado con errores")

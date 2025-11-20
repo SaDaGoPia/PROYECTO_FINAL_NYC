@@ -68,6 +68,21 @@ python -m scripts.anonymize
 ```
 **Salida**: `data/processed/train_anonymized.csv.gz`
 
+### Subida a Google Cloud Storage
+Exporta todos los artefactos finales del pipeline a tu bucket de GCS:
+
+```powershell
+# Configurar primero (solo una vez):
+$env:GOOGLE_APPLICATION_CREDENTIALS = "C:\ruta\a\tu-credenciales.json"
+$env:GCS_BUCKET_NAME = "tu-bucket-name"
+
+# Subir todos los artefactos
+python -m scripts.upload_gcs
+```
+**Guía detallada**: Ver `docs/gcs_setup.md` para crear bucket, service account y configurar credenciales.
+
+**Artefactos exportados**: datos procesados, modelos entrenados, visualizaciones, documentación.
+
 ### Agregación escalable
 Usa Spark si está disponible; si no, cae a pandas:
 

@@ -104,10 +104,26 @@ Genera `data/processed/train_anonymized.csv.gz` con:
 - Eliminación de celdas con < 5 registros
 - IDs directos removidos
 
+### Subida a Google Cloud Storage
+
+Exporta todos los artefactos finales a un bucket GCS:
+
+```powershell
+# Configurar credenciales y bucket (ver docs/gcs_setup.md)
+$env:GOOGLE_APPLICATION_CREDENTIALS = "C:\ruta\a\credenciales.json"
+$env:GCS_BUCKET_NAME = "tu-bucket-name"
+
+# Subir artefactos
+python -m scripts.upload_gcs
+```
+
+Consulta la guía completa en [`docs/gcs_setup.md`](docs/gcs_setup.md).
+
 ### Módulos reutilizables
 
 - `scripts/data_cleaning.py`: funciones centralizadas de limpieza y featurización
 - `scripts/enrich_weather.py`: enriquecimiento batch con Open-Meteo y caché
+- `scripts/upload_gcs.py`: exportación automática a Google Cloud Storage
 
 ## Troubleshooting
 

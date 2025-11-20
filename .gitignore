@@ -18,3 +18,6 @@ __pycache__/
 
 # Modelos entrenados
 models/
+
+# Credenciales de Google Cloud
+/docs/gcs-credentials.json
